@@ -1,0 +1,80 @@
+schema: '2.0'
+stages:
+  validate:
+    cmd: python src/validate.py --input data/raw/ai4i2020.csv
+    deps:
+    - path: data/raw/ai4i2020.csv
+      hash: md5
+      md5: f0adaa9c5e25366c6df1cc2684479871
+      size: 522048
+    - path: data_contract.yaml
+      hash: md5
+      md5: 15ec2b37e1ec2bea9022cf9cbe6b6fd1
+      size: 594
+    - path: src/validate.py
+      hash: md5
+      md5: d7fc77fd5a05ab7c3eca0fdf6b90445b
+      size: 1040
+    outs:
+    - path: artifacts/validation.json
+      hash: md5
+      md5: 3bddda31f778d28590cda8165985f0b8
+      size: 119
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: data/raw/ai4i2020.csv
+      hash: md5
+      md5: f0adaa9c5e25366c6df1cc2684479871
+      size: 522048
+    - path: src/prepare.py
+      hash: md5
+      md5: ff3d4316e6ed5853df826b77dcb91bda
+      size: 712
+    params:
+      params.yaml:
+        split:
+          test_size: 0.2
+          random_state: 42
+    outs:
+    - path: artifacts/class_balance.csv
+      hash: md5
+      md5: eb139cc2c2507562c984b90901f3851d
+      size: 56
+    - path: data/processed/test.csv
+      hash: md5
+      md5: bdee2bacf46641e08141cdbceaec9d26
+      size: 104926
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 8a66f136b0954466a8eacbb04b801ee9
+      size: 419141
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: bdee2bacf46641e08141cdbceaec9d26
+      size: 104926
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 8a66f136b0954466a8eacbb04b801ee9
+      size: 419141
+    - path: src/train.py
+      hash: md5
+      md5: 2f5cd54533cbee0d84ac748c20c63710
+      size: 1503
+    params:
+      params.yaml:
+        model:
+          C: 1.0
+          max_iter: 1000
+    outs:
+    - path: artifacts/confusion_matrix.png
+      hash: md5
+      md5: 5808f985fa2b11b7c23f9bca3df85018
+      size: 14777
+    - path: artifacts/metrics.json
+      hash: md5
+      md5: d9c79c962369e2a32f6fe2f6df68e0b5
+      size: 105

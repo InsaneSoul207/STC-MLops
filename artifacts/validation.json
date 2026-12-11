@@ -1,0 +1,7 @@
+{
+  "great_expectations_version": "1.25.0",
+  "rows": 10000,
+  "checks": 9,
+  "failures": [],
+  "success": true
+}

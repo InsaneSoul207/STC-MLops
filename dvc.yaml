@@ -1,0 +1,16 @@
+stages:
+  validate:
+    cmd: python src/validate.py --input data/raw/ai4i2020.csv
+    deps: [src/validate.py, data_contract.yaml, data/raw/ai4i2020.csv]
+    outs: [artifacts/validation.json]
+  prepare:
+    cmd: python src/prepare.py
+    deps: [src/prepare.py, data/raw/ai4i2020.csv]
+    params: [split]
+    outs: [data/processed/train.csv, data/processed/test.csv, artifacts/class_balance.csv]
+  train:
+    cmd: python src/train.py
+    deps: [src/train.py, data/processed/train.csv, data/processed/test.csv]
+    params: [model]
+    metrics: [artifacts/metrics.json]
+    outs: [artifacts/confusion_matrix.png]

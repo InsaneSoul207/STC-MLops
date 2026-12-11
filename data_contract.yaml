@@ -1,0 +1,10 @@
+columns:
+  UDI: {type: int, min: 1, max: 10000, nullable: false}
+  Product ID: {type: string, nullable: false}
+  Type: {type: string, allowed: [L, M, H], nullable: false}
+  Air temperature [K]: {type: float, min: 295, max: 305, nullable: false}
+  Process temperature [K]: {type: float, min: 305, max: 315, nullable: false}
+  Rotational speed [rpm]: {type: int, min: 100, max: 3000, nullable: false}
+  Torque [Nm]: {type: float, min: 0, max: 100, nullable: false}
+  Tool wear [min]: {type: int, min: 0, max: 300, nullable: false}
+  Machine failure: {type: int, allowed: [0, 1], nullable: false}
